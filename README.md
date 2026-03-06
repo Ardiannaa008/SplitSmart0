@@ -1,16 +1,48 @@
-# React + Vite
+# ⚡ SplitSmart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern web app to split and track shared expenses with friends, roommates, and groups.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🔐 Firebase Authentication — secure login & signup
+- 👥 Create groups and invite members by email
+- 💸 Add expenses and split them equally
+- 📊 Dashboard showing who owes what at a glance
+- ✅ Settle up balances with one click
+- 💾 Data persists across sessions per user account
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** + **Vite**
+- **Firebase Authentication**
+- **localStorage** for data persistence
+- Custom dark CSS design system (navy, purple, emerald)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/YOUR_USERNAME/splitsmart.git
+cd splitsmart
+npm install
+cp .env.example .env   # add your Firebase config
+npm run dev
+```
+
+## Environment Variables
+
+```env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
+
+> ⚠️ Never commit your `.env` file.
+
+
+
+---
+
+Built by **[Ardiana]** · _Your expenses, split smart._ ⚡

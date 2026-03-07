@@ -8,10 +8,11 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import "./styles/globals.css";
 
 // ── Components ───────────────────────────────────────────────────────────────
-import LoginForm  from "./components/LoginForm";
-import SignupForm from "./components/SignupForm";
-import Dashboard  from "./components/Dashboard";
-import GroupsView from "./components/groups/GroupsView";
+import LandingPage from "./components/LandingPage";
+import LoginForm   from "./components/LoginForm";
+import SignupForm  from "./components/SignupForm";
+import Dashboard   from "./components/Dashboard";
+import GroupsView  from "./components/groups/GroupsView";
 
 import CreateGroupModal from "./components/modals/CreateGroupModal";
 import AddExpenseModal  from "./components/modals/AddExpenseModal";
@@ -21,7 +22,6 @@ import SettleModal      from "./components/modals/SettleModal";
 import { uid, today } from "./utils/helpers";
 
 // ── localStorage helpers ─────────────────────────────────────────────────────
-// Each user gets their own key so data doesn't mix between accounts
 const getKey = (userEmail, type) => `splitsmart_${userEmail}_${type}`;
 
 const loadFromStorage = (userEmail, type) => {
@@ -47,7 +47,9 @@ export default function App() {
   // ── Auth state ─────────────────────────────────────────────────────────────
   const [user, setUser]             = useState(null);
   const [authReady, setAuthReady]   = useState(false);
-  const [showSignup, setShowSignup] = useState(false);
+
+  // ── Screen state: "landing" | "login" | "signup" ──────────────────────────
+  const [screen, setScreen] = useState("landing");
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -78,7 +80,7 @@ export default function App() {
     setExpenses(loadFromStorage(user.email, "expenses"));
   }, [user]);
 
-  // ── Data handlers — save to localStorage on every change ──────────────────
+  // ── Data handlers ──────────────────────────────────────────────────────────
   const addGroup = (group) => {
     const newGroup = { ...group, id: uid(), createdAt: today() };
     const updated  = [...groups, newGroup];
@@ -129,9 +131,18 @@ export default function App() {
 
   // ── Not logged in ──────────────────────────────────────────────────────────
   if (!user) {
-    return showSignup
-      ? <SignupForm switchToLogin={() => setShowSignup(false)} />
-      : <LoginForm  switchToSignup={() => setShowSignup(true)} />;
+    if (screen === "landing") {
+      return (
+        <LandingPage
+          onSignup={() => setScreen("signup")}
+          onLogin={() => setScreen("login")}
+        />
+      );
+    }
+    if (screen === "signup") {
+      return <SignupForm switchToLogin={() => setScreen("login")} />;
+    }
+    return <LoginForm switchToSignup={() => setScreen("signup")} />;
   }
 
   // ── Main app ───────────────────────────────────────────────────────────────
